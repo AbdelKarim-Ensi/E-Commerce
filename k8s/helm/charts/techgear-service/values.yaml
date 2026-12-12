@@ -1,0 +1,58 @@
+# Valeurs par défaut : surchargées par values/<env>/<service>.yaml
+
+image:
+  repository: ""            # <compte>.dkr.ecr.<région>.amazonaws.com/techgear/<service>
+  tag: ""                   # SHA du commit, écrit par la CI
+  pullPolicy: IfNotPresent
+
+replicaCount: 1             # ignoré quand hpa.enabled = true
+
+service:
+  port: 3000
+
+probes:
+  path: /api/health         # endpoint à créer dans chaque service
+
+resources:                  # à calibrer par test de charge
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+env: {}                     # variables non sensibles (ConfigMap)
+
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: null
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+topologySpread:
+  enabled: true
+  maxSkew: 1
+
+ingress:
+  enabled: true
+  className: alb
+  groupName: techgear
+  groupOrder: 10
+  host: ""                  # ex. dev.example.com
+  certificateArn: ""
+  healthcheckPath: /api/health
+  paths: []
+
+serviceAccount:
+  create: true
+  name: ""                  # par défaut : nom de la release (Pod Identity)
+
+secrets:
+  enabled: false
+  mountPath: /mnt/secrets
+  objects: []               # [{name: techgear/dev/identity}] (AWS Secrets Manager)

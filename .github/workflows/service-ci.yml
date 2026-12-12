@@ -1,0 +1,86 @@
+# Build multi-arch des services modifiés, push vers ECR, mise à jour du tag dans k8s/helm/values/dev.
+# Les workflows backend-ci.yml, frontend-ci.yml et security-scan.yml existent déjà dans le dépôt.
+name: Services CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ["services/**"]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: write
+
+concurrency:
+  group: service-ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      services: ${{ steps.filter.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            identity: services/identity/**
+            catalog: services/catalog/**
+            order: services/order/**
+            payment: services/payment/**
+            notification: services/notification/**
+            storefront: services/storefront/**
+
+  build:
+    needs: changes
+    if: ${{ needs.changes.outputs.services != '[]' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: ${{ fromJson(needs.changes.outputs.services) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # TODO : tests unitaires du service, npm audit
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: services/${{ matrix.service }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.ecr.outputs.registry }}/techgear/${{ matrix.service }}:${{ github.sha }}
+
+      # TODO : scan Trivy de l'image avant la promotion
+
+  update-dev-tags:
+    needs: [changes, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Écrire le nouveau tag dans les values de dev (un seul commit)
+        env:
+          SERVICES: ${{ needs.changes.outputs.services }}
+        run: |
+          for svc in $(echo "$SERVICES" | jq -r '.[]'); do
+            yq -i '.image.tag = "${{ github.sha }}"' "k8s/helm/values/dev/${svc}.yaml"
+          done
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -am "dev: ${{ github.sha }}" || exit 0
+          git pull --rebase
+          git push

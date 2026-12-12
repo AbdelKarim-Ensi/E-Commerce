@@ -1,0 +1,6 @@
+apiVersion: v2
+name: techgear-service
+description: Chart commun aux microservices TechGear (NestJS et Angular SSR)
+type: application
+version: 0.1.0
+appVersion: "0.0.0"
