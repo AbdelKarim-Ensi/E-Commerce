@@ -2,3 +2,5 @@
 desktop.ini
 
 backend/coverage/
+services/*/node_modules
+services/*/dist
