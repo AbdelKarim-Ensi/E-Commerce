@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: techgear
+  namespace: argocd
+spec:
+  description: Microservices TechGear
+  sourceRepos:
+    - https://github.com/AbdelKarim-Ensi/E-Commerce.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace

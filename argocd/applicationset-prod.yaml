@@ -1,0 +1,35 @@
+# Appliqué dans le cluster prod (un ArgoCD par cluster).
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: techgear-prod
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - service: identity
+          - service: catalog
+          - service: order
+          - service: payment
+          - service: notification
+          - service: storefront
+  template:
+    metadata:
+      name: "prod-{{service}}"
+    spec:
+      project: techgear
+      source:
+        repoURL: https://github.com/AbdelKarim-Ensi/E-Commerce.git
+        targetRevision: main
+        path: k8s/helm/charts/techgear-service
+        helm:
+          releaseName: "{{service}}"
+          valueFiles:
+            - "../../values/prod/{{service}}.yaml"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{service}}"
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true

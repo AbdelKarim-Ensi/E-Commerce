@@ -1,0 +1,37 @@
+# notification / staging
+image:
+  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/notification"
+  tag: ""   # écrit par la CI
+
+service:
+  port: 3000
+
+probes:
+  path: /api/health
+
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+
+pdb:
+  enabled: true
+  minAvailable: 1
+
+ingress:
+  enabled: true
+  groupOrder: 10
+  healthcheckPath: /api/health
+  host: "staging.<DOMAIN>"
+  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  paths:
+    - "/api/newsletter"
+
+env:
+  NODE_ENV: "production"
+  APP_ENV: "staging"
+
+secrets:
+  enabled: true
+  objects:
+    - name: techgear/staging/notification
