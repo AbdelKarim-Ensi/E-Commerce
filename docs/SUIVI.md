@@ -5,7 +5,7 @@
 - [ ] J2 notification, catalog
 - [ ] J3 identity
 - [ ] J4 payment, order
-- [ ] J5 storefront + tests e2e
+- [ ] J5 storefront + tests e2e (storefront fait : déplacé, API relative, /health, non-root, testé avec compose ; reste : e2e)
 - [ ] J6 Retrait du monolithe, Dockerfile finaux, build multi-arch, nettoyage des secrets
 - [ ] J7 Marge
 

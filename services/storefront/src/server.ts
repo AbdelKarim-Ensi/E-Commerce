@@ -15,6 +15,10 @@ const app = express();
 const angularApp = new AngularNodeAppEngine();
 
 
+app.get('/health', (_req, res) => {
+  res.status(200).json({ status: 'ok', service: 'storefront' });
+});
+
 app.use(compression());
 
 app.use(

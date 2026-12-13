@@ -1,7 +1,7 @@
 import { Component, inject, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '@env/environment';
+import { API_BASE_URL } from '../../../core/api-base-url.token';
 import { ReviewsService } from '@services/reviews.service';
 import { OrdersService, OrderStatusCounts } from '@services/orders.service';
 import { Order, OrderStatus } from '@models/order.model';
@@ -60,6 +60,7 @@ const STATUS_LABELS_FR: Record<OrderStatus, string> = {
 })
 export class AdminDashboard {
   private http = inject(HttpClient);
+  private apiUrl = inject(API_BASE_URL);
   private reviewsService = inject(ReviewsService);
   private ordersService = inject(OrdersService);
 
@@ -192,7 +193,7 @@ export class AdminDashboard {
     // chargées, donc potentiellement faux) par les vraies agrégations DB
     // exposées par GET /admin/dashboard.
     this.http
-      .get<DashboardAnalytics>(`${environment.apiUrl}/admin/dashboard`, { withCredentials: true })
+      .get<DashboardAnalytics>(`${this.apiUrl}/admin/dashboard`, { withCredentials: true })
       .subscribe({
         next: (analytics) => {
           this.productsCount.set(analytics.productsCount);
@@ -244,7 +245,7 @@ export class AdminDashboard {
     this.isLoadingCharts.set(true);
 
     this.http
-      .get<DashboardChartsData>(`${environment.apiUrl}/admin/dashboard/charts`, {
+      .get<DashboardChartsData>(`${this.apiUrl}/admin/dashboard/charts`, {
         withCredentials: true,
         params: { days: this.selectedPeriod().toString() },
       })

@@ -10,7 +10,7 @@ const serverConfig: ApplicationConfig = {
     {
       provide: API_BASE_URL,
       useValue:
-        process.env['API_URL_SSR'] || 'https://techgear-backend-ekrc.onrender.com/api',
+        process.env['API_URL_SSR'] || 'http://localhost:3000/api',
     },
   ],
 };
