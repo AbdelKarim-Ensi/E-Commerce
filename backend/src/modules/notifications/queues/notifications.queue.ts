@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Queue } from 'bullmq';
+// AJOUT : PrismaService pour construire l'instantané de commande
+import { PrismaService } from '../../../prisma/prisma.service';
 
 @Injectable()
 export class NotificationsQueue {
@@ -13,12 +15,41 @@ export class NotificationsQueue {
     private readonly emailVerificationQueue: Queue,
     @InjectQueue('order-cancelled') private readonly orderCancelledQueue: Queue,
     @InjectQueue('newsletter') private readonly newsletterQueue: Queue,
+    // AJOUT : lecture de la commande côté producteur
+    private readonly prisma: PrismaService,
   ) {}
 
   async enqueueOrderConfirmation(orderId: string) {
+    // AJOUT : le job transporte un instantané (contrat : services/notification/src/types/order-snapshot.ts)
+    const order = await this.prisma.order.findUnique({
+      where: { id: orderId },
+      include: { items: { include: { product: true } }, user: true },
+    });
+
+    if (!order) {
+      this.logger.error(`Commande ${orderId} introuvable, facture non enfilée`);
+      return;
+    }
+
+    const snapshot = {
+      orderId: order.id,
+      createdAt: order.createdAt.toISOString(),
+      customerName:
+        [order.user.firstName, order.user.lastName].filter(Boolean).join(' ') ||
+        order.user.email,
+      customerEmail: order.user.email,
+      totalAmount: order.totalAmount.toNumber(),
+      items: order.items.map((item) => ({
+        name: item.product.name,
+        quantity: item.quantity,
+        unitPrice: item.unitPrice.toNumber(),
+      })),
+    };
+
     await this.invoicesQueue.add(
       'generate-invoice',
-      { orderId },
+      // AJOUT : { order: snapshot } à la place de { orderId }
+      { order: snapshot },
       {
         attempts: 3,
         backoff: { type: 'exponential', delay: 5000 },
