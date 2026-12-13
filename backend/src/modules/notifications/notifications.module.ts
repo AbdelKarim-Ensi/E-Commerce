@@ -6,10 +6,11 @@ import { UploadsModule } from '../uploads/uploads.module';
 import { NotificationsQueue } from './queues/notifications.queue';
 import { EmailProcessor } from './processors/email.processor';
 import { InvoiceProcessor } from './processors/invoice.processor';
-import { PasswordResetProcessor } from './processors/password-reset.processor';
-import { EmailVerificationProcessor } from './processors/email-verification.processor';
-import { OrderCancelledProcessor } from './processors/order-cancelled.processor';
-import { NewsletterProcessor } from './processors/newsletter.processor';
+// AJOUT : basculés vers services/notification (consommés par le nouveau service)
+// import { PasswordResetProcessor } from './processors/password-reset.processor';
+// import { EmailVerificationProcessor } from './processors/email-verification.processor';
+// import { OrderCancelledProcessor } from './processors/order-cancelled.processor';
+// import { NewsletterProcessor } from './processors/newsletter.processor';
 
 @Module({
   imports: [
@@ -39,10 +40,11 @@ import { NewsletterProcessor } from './processors/newsletter.processor';
     NotificationsQueue,
     InvoiceProcessor,
     EmailProcessor,
-    PasswordResetProcessor,
-    EmailVerificationProcessor,
-    OrderCancelledProcessor,
-    NewsletterProcessor,
+    // AJOUT : basculés vers services/notification
+    // PasswordResetProcessor,
+    // EmailVerificationProcessor,
+    // OrderCancelledProcessor,
+    // NewsletterProcessor,
   ],
   exports: [NotificationsQueue],
 })
