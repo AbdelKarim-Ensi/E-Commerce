@@ -9,6 +9,7 @@ RUN npm ci
 
 COPY . .
 
+ENV API_URL_SSR=http://localhost:3000/api
 
 RUN npm run build
 
