@@ -7,7 +7,7 @@ service:
   port: 4000
 
 probes:
-  path: /
+  path: /health
 
 hpa:
   enabled: true
@@ -20,7 +20,7 @@ pdb:
 ingress:
   enabled: true
   groupOrder: 100
-  healthcheckPath: /
+  healthcheckPath: /health
   host: "dev.<DOMAIN>"
   certificateArn: "<ACM_CERTIFICATE_ARN>"
   paths:
@@ -29,6 +29,7 @@ ingress:
 env:
   NODE_ENV: "production"
   APP_ENV: "dev"
+  API_URL_SSR: "https://dev.<DOMAIN>/api"
 
 secrets:
   enabled: true

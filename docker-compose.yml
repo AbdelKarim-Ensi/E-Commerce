@@ -48,11 +48,11 @@ services:
       redis:
         condition: service_healthy
 
-  frontend:
+  storefront:
     build:
-      context: ./frontend
+      context: ./services/storefront
       dockerfile: Dockerfile
-    container_name: ecommerce_frontend
+    container_name: ecommerce_storefront
     restart: unless-stopped
     environment:
       API_URL_SSR: http://backend:3000/api
@@ -74,7 +74,7 @@ services:
       - ./nginx/certs:/etc/nginx/certs:ro
     depends_on:
       - backend
-      - frontend
+      - storefront
 
 volumes:
   postgres_data:
