@@ -55,7 +55,8 @@ services:
     container_name: ecommerce_storefront
     restart: unless-stopped
     environment:
-      API_URL_SSR: http://backend:3000/api
+      # AJOUT : le SSR passe par nginx (ancienne valeur : http://backend:3000/api)
+      API_URL_SSR: http://nginx:8080/api
     
     expose:
       - "4000"
@@ -76,6 +77,21 @@ services:
       redis:
         condition: service_healthy
 
+  # AJOUT : service catalog (products, categories, reviews)
+  catalog:
+    build:
+      context: ./services/catalog
+      dockerfile: Dockerfile
+    container_name: ecommerce_catalog
+    restart: unless-stopped
+    env_file:
+      - ./services/catalog/.env.docker
+    expose:
+      - "3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   nginx:
     image: nginx:1.27-alpine
     container_name: ecommerce_nginx
@@ -89,6 +105,7 @@ services:
     depends_on:
       - backend
       - storefront
+      - catalog # AJOUT
 
 volumes:
   postgres_data:
