@@ -72,11 +72,17 @@ export class ProductsController {
   }
 
   @Patch(':id')
+  // AJOUT : route réservée au staff
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.STOCK_MANAGER)
   update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
     return this.productsService.update(id, dto);
   }
 
   @Delete(':id')
+  // AJOUT : route réservée au staff
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.ADMIN, Role.STOCK_MANAGER)
   remove(@Param('id') id: string) {
     return this.productsService.remove(id);
   }
