@@ -4,47 +4,70 @@
   "private": true,
   "scripts": {
     "build": "nest build",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "test": "jest"
   },
   "overrides": {
     "uuid": "^11.1.1",
     "deepmerge-ts": "^8.0.0"
   },
   "dependencies": {
-    "@nestjs/common": "^11.0.1",
-    "@nestjs/config": "^4.0.4",
-    "@nestjs/core": "^11.0.1",
-    "@nestjs/mapped-types": "*",
-    "@nestjs/passport": "^11.0.5",
-    "@nestjs/platform-express": "^11.0.1",
-    "@nestjs/throttler": "^6.5.0",
-    "@prisma/client": "^6.19.3",
-    "@sentry/nestjs": "^10.71.0",
-    "@sentry/node": "^10.71.0",
-    "@supabase/supabase-js": "^2.110.9",
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.15.1",
-    "compression": "^1.8.1",
-    "cookie-parser": "^1.4.7",
-    "file-type": "^22.0.1",
-    "helmet": "^8.3.0",
-    "joi": "^18.2.3",
-    "passport": "^0.7.0",
-    "passport-jwt": "^4.0.1",
-    "prisma": "^6.19.3",
-    "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "sharp": "^0.35.3"
+    "@nestjs/common": "11.1.28",
+    "@nestjs/config": "4.0.4",
+    "@nestjs/core": "11.1.28",
+    "@nestjs/mapped-types": "2.1.1",
+    "@nestjs/passport": "11.0.5",
+    "@nestjs/platform-express": "11.1.28",
+    "@nestjs/throttler": "6.5.0",
+    "@prisma/client": "6.19.3",
+    "@sentry/nestjs": "10.71.0",
+    "@sentry/node": "10.71.0",
+    "@supabase/supabase-js": "2.110.9",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.15.1",
+    "compression": "1.8.1",
+    "cookie-parser": "1.4.7",
+    "file-type": "22.0.1",
+    "helmet": "8.3.0",
+    "joi": "18.2.3",
+    "passport": "0.7.0",
+    "passport-jwt": "4.0.1",
+    "prisma": "6.19.3",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2",
+    "sharp": "0.35.3"
   },
   "devDependencies": {
-    "@nestjs/cli": "^11.0.0",
-    "@nestjs/schematics": "^11.0.0",
-    "@types/compression": "^1.8.1",
-    "@types/cookie-parser": "^1.4.10",
-    "@types/express": "^5.0.6",
-    "@types/multer": "^2.2.0",
-    "@types/node": "^24.0.0",
-    "@types/passport-jwt": "^4.0.1",
-    "typescript": "^5.7.3"
+    "@nestjs/cli": "11.0.24",
+    "@nestjs/schematics": "11.1.0",
+    "@types/compression": "1.8.1",
+    "@types/cookie-parser": "1.4.10",
+    "@types/express": "5.0.6",
+    "@types/multer": "2.2.0",
+    "@types/node": "24.13.3",
+    "@types/passport-jwt": "4.0.1",
+    "typescript": "5.9.3",
+    "jest": "30.4.2",
+    "ts-jest": "29.4.12",
+    "@types/jest": "30.0.0",
+    "@nestjs/testing": "11.1.28",
+    "jest-mock-extended": "4.0.1"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node"
   }
 }
