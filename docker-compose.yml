@@ -92,6 +92,20 @@ services:
       postgres:
         condition: service_healthy
 
+  identity:
+    build:
+      context: ./services/identity
+      dockerfile: Dockerfile
+    container_name: ecommerce_identity
+    restart: unless-stopped
+    env_file:
+      - ./services/identity/.env.docker
+    expose:
+      - "3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   nginx:
     image: nginx:1.27-alpine
     container_name: ecommerce_nginx
