@@ -7,6 +7,9 @@ import { EmailVerificationProcessor } from './processors/email-verification.proc
 import { PasswordResetProcessor } from './processors/password-reset.processor';
 import { OrderCancelledProcessor } from './processors/order-cancelled.processor';
 import { NewsletterProcessor } from './processors/newsletter.processor';
+import { InvoiceProcessor } from './processors/invoice.processor';
+import { EmailProcessor } from './processors/email.processor';
+import { InvoiceStorageService } from './storage/invoice-storage.service';
 
 @Module({
   imports: [
@@ -22,6 +25,8 @@ import { NewsletterProcessor } from './processors/newsletter.processor';
         BREVO_SENDER_NAME: Joi.string().optional(),
         SMTP_FROM: Joi.string().email().default('no-reply@ecommerce.local'),
         API_URL: Joi.string().optional(),
+        SUPABASE_URL: Joi.string().uri().required(),
+        SUPABASE_SECRET_KEY: Joi.string().required(),
       }),
     }),
     BullModule.forRootAsync({
@@ -40,14 +45,19 @@ import { NewsletterProcessor } from './processors/newsletter.processor';
       { name: 'email-verification' },
       { name: 'order-cancelled' },
       { name: 'newsletter' },
+      { name: 'invoices' },
+      { name: 'emails' },
     ),
   ],
   controllers: [HealthController],
   providers: [
+    InvoiceStorageService,
     PasswordResetProcessor,
     EmailVerificationProcessor,
     OrderCancelledProcessor,
     NewsletterProcessor,
+    InvoiceProcessor,
+    EmailProcessor,
   ],
 })
 export class AppModule {}
