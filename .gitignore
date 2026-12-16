@@ -6,3 +6,5 @@ services/*/node_modules
 services/*/dist
 services/*/.env.docker
 *.tsbuildinfo
+secrets/
+*.pem

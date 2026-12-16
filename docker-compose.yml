@@ -36,6 +36,10 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: ecommerce_backend
+    volumes:
+      - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+    environment:
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
     restart: unless-stopped
     env_file:
       - ./backend/.env.docker
@@ -83,6 +87,10 @@ services:
       context: ./services/catalog
       dockerfile: Dockerfile
     container_name: ecommerce_catalog
+    volumes:
+      - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+    environment:
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
     restart: unless-stopped
     env_file:
       - ./services/catalog/.env.docker
@@ -97,6 +105,12 @@ services:
       context: ./services/identity
       dockerfile: Dockerfile
     container_name: ecommerce_identity
+    volumes:
+      - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+      - ./secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro,z
+    environment:
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
+      JWT_PRIVATE_KEY_PATH: /run/secrets/jwt-private.pem
     restart: unless-stopped
     env_file:
       - ./services/identity/.env.docker
@@ -111,6 +125,10 @@ services:
       context: ./services/order
       dockerfile: Dockerfile
     container_name: ecommerce_order
+    volumes:
+      - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+    environment:
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
     restart: unless-stopped
     env_file:
       - ./services/order/.env.docker
