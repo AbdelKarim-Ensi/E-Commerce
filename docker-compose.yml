@@ -38,8 +38,10 @@ services:
     container_name: ecommerce_backend
     volumes:
       - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+      - ./secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro,z
     environment:
       JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
+      JWT_PRIVATE_KEY_PATH: /run/secrets/jwt-private.pem
     restart: unless-stopped
     env_file:
       - ./backend/.env.docker
