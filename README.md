@@ -184,3 +184,13 @@ This project was built for educational and portfolio purposes.
 
 **Abdel Karim** — Student Developer at ENSI
 🔗 [GitHub](https://github.com/AbdelKarim-Ensi)
+## Clés JWT (dev local)
+
+Les tokens d'accès sont signés en RS256. `secrets/` n'est pas versionné : génère les clés avant le premier `docker compose up`.
+
+    mkdir -p secrets
+    openssl genrsa -out secrets/jwt-private.pem 2048
+    openssl rsa -in secrets/jwt-private.pem -pubout -out secrets/jwt-public.pem
+    chmod 644 secrets/*.pem   # dev local uniquement
+
+Après toute régénération : `docker compose up -d --force-recreate backend identity catalog order && docker compose restart nginx`.
