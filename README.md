@@ -144,7 +144,7 @@ Key environment variables (see `backend/.env.example` for the full list):
 | `SUPABASE_*` | Supabase Storage credentials |
 | `BREVO_API_KEY` | Transactional email delivery |
 | `SENTRY_DSN` | Error tracking |
-| `JWT_SECRET` / `JWT_REFRESH_SECRET` | Auth token signing |
+| `JWT_PRIVATE_KEY_PATH` / `JWT_PUBLIC_KEY_PATH` / `JWT_REFRESH_SECRET` | Auth token signing |
 
 Environment variables are managed via platform dashboards in production (Render, Vercel) and are never committed to source control.
 
