@@ -8,3 +8,4 @@ services/*/.env.docker
 *.tsbuildinfo
 secrets/
 *.pem
+*.bak
