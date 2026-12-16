@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-jwt';
@@ -27,7 +28,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: cookieExtractor,
       ignoreExpiration: false,
-      secretOrKey: configService.get<string>('JWT_ACCESS_SECRET')!,
+      secretOrKey: readFileSync(configService.get<string>('JWT_PUBLIC_KEY_PATH')!, 'utf8'),
+      algorithms: ['RS256'],
     });
   }
 

@@ -46,7 +46,7 @@ export class AuthController {
     const baseOptions = {
       httpOnly: true,
 
-      secure: this.config.get<boolean>('auth.cookieSecure'),
+      secure: this.config.get<string>('COOKIE_SECURE') !== 'false',
       sameSite: 'none' as const,
       path: '/',
     };
