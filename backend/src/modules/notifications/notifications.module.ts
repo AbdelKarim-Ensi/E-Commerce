@@ -4,12 +4,13 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { UploadsModule } from '../uploads/uploads.module';
 import { NotificationsQueue } from './queues/notifications.queue';
-import { EmailProcessor } from './processors/email.processor';
-import { InvoiceProcessor } from './processors/invoice.processor';
-import { PasswordResetProcessor } from './processors/password-reset.processor';
-import { EmailVerificationProcessor } from './processors/email-verification.processor';
-import { OrderCancelledProcessor } from './processors/order-cancelled.processor';
-import { NewsletterProcessor } from './processors/newsletter.processor';
+// AJOUT : tous les processors sont basculés vers services/notification
+// import { EmailProcessor } from './processors/email.processor';
+// import { InvoiceProcessor } from './processors/invoice.processor';
+// import { PasswordResetProcessor } from './processors/password-reset.processor';
+// import { EmailVerificationProcessor } from './processors/email-verification.processor';
+// import { OrderCancelledProcessor } from './processors/order-cancelled.processor';
+// import { NewsletterProcessor } from './processors/newsletter.processor';
 
 @Module({
   imports: [
@@ -37,12 +38,13 @@ import { NewsletterProcessor } from './processors/newsletter.processor';
   ],
   providers: [
     NotificationsQueue,
-    InvoiceProcessor,
-    EmailProcessor,
-    PasswordResetProcessor,
-    EmailVerificationProcessor,
-    OrderCancelledProcessor,
-    NewsletterProcessor,
+    // AJOUT : basculés vers services/notification
+    // InvoiceProcessor,
+    // EmailProcessor,
+    // PasswordResetProcessor,
+    // EmailVerificationProcessor,
+    // OrderCancelledProcessor,
+    // NewsletterProcessor,
   ],
   exports: [NotificationsQueue],
 })

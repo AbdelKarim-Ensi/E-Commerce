@@ -55,12 +55,70 @@ services:
     container_name: ecommerce_storefront
     restart: unless-stopped
     environment:
-      API_URL_SSR: http://backend:3000/api
+      # AJOUT : le SSR passe par nginx (ancienne valeur : http://backend:3000/api)
+      API_URL_SSR: http://nginx:8080/api
     
     expose:
       - "4000"
     depends_on:
       - backend
+
+  notification:
+    build:
+      context: ./services/notification
+      dockerfile: Dockerfile
+    container_name: ecommerce_notification
+    restart: unless-stopped
+    env_file:
+      - ./services/notification/.env.docker
+    expose:
+      - "3002"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  # AJOUT : service catalog (products, categories, reviews)
+  catalog:
+    build:
+      context: ./services/catalog
+      dockerfile: Dockerfile
+    container_name: ecommerce_catalog
+    restart: unless-stopped
+    env_file:
+      - ./services/catalog/.env.docker
+    expose:
+      - "3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  identity:
+    build:
+      context: ./services/identity
+      dockerfile: Dockerfile
+    container_name: ecommerce_identity
+    restart: unless-stopped
+    env_file:
+      - ./services/identity/.env.docker
+    expose:
+      - "3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  order:
+    build:
+      context: ./services/order
+      dockerfile: Dockerfile
+    container_name: ecommerce_order
+    restart: unless-stopped
+    env_file:
+      - ./services/order/.env.docker
+    expose:
+      - "3003"
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   nginx:
     image: nginx:1.27-alpine
@@ -75,6 +133,7 @@ services:
     depends_on:
       - backend
       - storefront
+      - catalog # AJOUT
 
 volumes:
   postgres_data:
