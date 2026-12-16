@@ -274,6 +274,7 @@ export class AuthService {
     try {
       payload = this.jwtService.verify(refreshToken, {
         secret: this.config.get<string>('auth.refreshSecret'),
+        algorithms: ['HS256'],
       });
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
@@ -313,6 +314,7 @@ export class AuthService {
     try {
       const payload: RefreshPayload = this.jwtService.verify(refreshToken, {
         secret: this.config.get<string>('auth.refreshSecret'),
+        algorithms: ['HS256'],
       });
       await this.redis.client.del(this.redisKey(payload.sub, payload.jti));
     } catch {
