@@ -11,6 +11,7 @@ import { CategoriesModule } from './modules/categories/categories.module';
 import { ProductsModule } from './modules/products/products.module';
 import { ReviewsModule } from './modules/reviews/reviews.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { WishlistModule } from './modules/wishlist/wishlist.module'; // AJOUT
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { PrismaModule } from './prisma/prisma.module';
     CategoriesModule,
     ProductsModule,
     ReviewsModule,
+    WishlistModule, // AJOUT
   ],
   controllers: [HealthController],
   providers: [JwtStrategy, { provide: APP_FILTER, useClass: SentryGlobalFilter }],
