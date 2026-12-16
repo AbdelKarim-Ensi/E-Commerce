@@ -17,7 +17,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
       useFactory: (config: ConfigService) => ({
         privateKey: readFileSync(config.get<string>('JWT_PRIVATE_KEY_PATH')!, 'utf8'),
         publicKey: readFileSync(config.get<string>('JWT_PUBLIC_KEY_PATH')!, 'utf8'),
-        signOptions: { algorithm: 'RS256', expiresIn: '15m' },
+        signOptions: { expiresIn: '15m' },
       }),
     }),
     NotificationsModule,
