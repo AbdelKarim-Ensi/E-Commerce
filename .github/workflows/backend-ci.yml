@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
 
 defaults:
   run:
@@ -99,6 +100,13 @@ jobs:
 
       - name: Run unit tests
         run: npm run test:cov
+      
+      - name: Generate test JWT keys
+        run: |
+          openssl genrsa -out "$RUNNER_TEMP/jwt-private.pem" 2048
+          openssl rsa -in "$RUNNER_TEMP/jwt-private.pem" -pubout -out "$RUNNER_TEMP/jwt-public.pem"
+          echo "JWT_PRIVATE_KEY_PATH=$RUNNER_TEMP/jwt-private.pem" >> "$GITHUB_ENV"
+          echo "JWT_PUBLIC_KEY_PATH=$RUNNER_TEMP/jwt-public.pem" >> "$GITHUB_ENV"
 
       - name: Run e2e tests
         run: npm run test:e2e

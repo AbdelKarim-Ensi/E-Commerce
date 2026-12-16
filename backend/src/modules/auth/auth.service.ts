@@ -76,7 +76,7 @@ export class AuthService {
   private signAccessToken(userId: string, email: string, role: string) {
     return this.jwtService.sign(
       { sub: userId, email, role },
-      { expiresIn: '15m' },
+      { algorithm: 'RS256', expiresIn: '15m' },
     );
   }
 
@@ -87,6 +87,7 @@ export class AuthService {
 
       {
         secret: this.config.get<string>('auth.refreshSecret'),
+        algorithm: 'HS256',
         expiresIn: '7d',
       },
     );
@@ -274,6 +275,7 @@ export class AuthService {
     try {
       payload = this.jwtService.verify(refreshToken, {
         secret: this.config.get<string>('auth.refreshSecret'),
+        algorithms: ['HS256'],
       });
     } catch {
       throw new UnauthorizedException('Invalid refresh token');
@@ -313,6 +315,7 @@ export class AuthService {
     try {
       const payload: RefreshPayload = this.jwtService.verify(refreshToken, {
         secret: this.config.get<string>('auth.refreshSecret'),
+        algorithms: ['HS256'],
       });
       await this.redis.client.del(this.redisKey(payload.sub, payload.jti));
     } catch {
