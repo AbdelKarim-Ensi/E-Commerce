@@ -16,9 +16,7 @@ import {
 import { PrismaModule } from './prisma/prisma.module';
 import { RedisModule } from './redis/redis.module';
 import { AuthModule } from './modules/auth/auth.module';
-import { OrdersModule } from './modules/orders/orders.module';
 import { RateLimitModule } from './config/rate-limit.module';
-import { PaymentModule } from './modules/payment/payment.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
@@ -50,8 +48,6 @@ import { FirebaseAdminModule } from './firebase/firebase-admin.module';
     RateLimitModule,
     RedisModule,
     AuthModule,
-    OrdersModule,
-    PaymentModule,
     UploadsModule,
     UsersModule,
     WishlistModule,
