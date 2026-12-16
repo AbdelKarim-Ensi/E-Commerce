@@ -1,0 +1,68 @@
+# AJOUT : tests e2e orders/payments du service order
+name: Order CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'services/order/**'
+      - '.github/workflows/order-ci.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/order/**'
+      - '.github/workflows/order-ci.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: ./services/order
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ecommerce_user
+          POSTGRES_PASSWORD: postgres_test
+          POSTGRES_DB: order_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecommerce_user -d order_test_db"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://ecommerce_user:postgres_test@localhost:5432/order_test_db
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: services/order/package-lock.json
+
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push --skip-generate
+      - run: npm run test:e2e
+      - run: npm run build
