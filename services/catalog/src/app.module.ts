@@ -21,7 +21,7 @@ import { PrismaModule } from './prisma/prisma.module';
         NODE_ENV: Joi.string().default('development'),
         PORT: Joi.number().port().default(3001),
         DATABASE_URL: Joi.string().required(),
-        JWT_ACCESS_SECRET: Joi.string().min(32).required(),
+        // AJOUT : JWT_ACCESS_SECRET retiré (access tokens signés en RS256)
         SUPABASE_URL: Joi.string().uri().required(),
         SUPABASE_SECRET_KEY: Joi.string().required(),
         CORS_ORIGIN: Joi.string().default('http://localhost:4200'),

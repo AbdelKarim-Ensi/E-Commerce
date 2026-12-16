@@ -185,7 +185,7 @@ Voir `.env.example` pour la liste complète. Principales catégories :
 
 - `DATABASE_URL` — connexion PostgreSQL (Prisma)
 - `REDIS_HOST` / `REDIS_PORT` — connexion Redis
-- `JWT_SECRET` / `JWT_REFRESH_SECRET` — secrets JWT
+- `JWT_PRIVATE_KEY_PATH` / `JWT_PUBLIC_KEY_PATH` / `JWT_REFRESH_SECRET` — clés et secret JWT
 - `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` — Stripe
 - `SUPABASE_URL` / `SUPABASE_KEY` — stockage fichiers
 - `SMTP_*` — configuration Brevo pour l'envoi d'emails

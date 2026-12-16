@@ -51,7 +51,6 @@ jobs:
       REDIS_HOST: localhost
       REDIS_PORT: 6379
       REDIS_PASSWORD: ''
-      JWT_ACCESS_SECRET: ${{ secrets.JWT_SECRET_TEST }}
       JWT_REFRESH_SECRET: ${{ secrets.JWT_REFRESH_SECRET_TEST }}
       JWT_ACCESS_EXPIRES_IN: 15m
       JWT_REFRESH_EXPIRES_IN: 7d

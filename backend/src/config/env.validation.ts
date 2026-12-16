@@ -16,7 +16,7 @@ export const envValidationSchema = Joi.object({
   REDIS_PORT: Joi.number().port().default(6379),
   REDIS_PASSWORD: Joi.string().allow('').optional(),
 
-  JWT_ACCESS_SECRET: Joi.string().min(32).required(),
+  // AJOUT : JWT_ACCESS_SECRET retiré (access tokens signés en RS256)
   JWT_REFRESH_SECRET: Joi.string().min(32).required(),
   JWT_ACCESS_EXPIRES_IN: Joi.string().default('15m'),
   JWT_REFRESH_EXPIRES_IN: Joi.string().default('7d'),
@@ -42,19 +42,6 @@ export const envValidationSchema = Joi.object({
   
   SENTRY_DSN: Joi.string().uri().allow('').optional(),
 })
-  .custom(
-    (
-      value: { JWT_ACCESS_SECRET: string; JWT_REFRESH_SECRET: string },
-      helpers,
-    ) => {
-      if (value.JWT_ACCESS_SECRET === value.JWT_REFRESH_SECRET) {
-        return helpers.error('any.invalid', {
-          message: 'JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be different',
-        });
-      }
-      return value;
-    },
-  )
   .unknown(true);
 
 export const appConfig = registerAs('app', () => ({
@@ -74,7 +61,6 @@ export const redisConfig = registerAs('redis', () => ({
 }));
 
 export const authConfig = registerAs('auth', () => ({
-  accessSecret: process.env.JWT_ACCESS_SECRET,
   refreshSecret: process.env.JWT_REFRESH_SECRET,
   accessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m',
   refreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '7d',
