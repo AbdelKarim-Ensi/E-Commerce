@@ -7,7 +7,7 @@ service:
   port: 3000
 
 probes:
-  path: /api/health
+  path: /health
 
 hpa:
   enabled: true
@@ -20,12 +20,14 @@ pdb:
 ingress:
   enabled: true
   groupOrder: 10
-  healthcheckPath: /api/health
+  healthcheckPath: /health
   host: "dev.<DOMAIN>"
   certificateArn: "<ACM_CERTIFICATE_ARN>"
   paths:
     - "/api/orders"
     - "/api/coupons"
+    - "/api/payments"
+    - "/api/admin/dashboard"
 
 env:
   NODE_ENV: "production"

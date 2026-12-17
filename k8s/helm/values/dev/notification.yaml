@@ -7,7 +7,7 @@ service:
   port: 3000
 
 probes:
-  path: /api/health
+  path: /health
 
 hpa:
   enabled: true
@@ -18,9 +18,9 @@ pdb:
   enabled: false
 
 ingress:
-  enabled: true
+  enabled: false
   groupOrder: 10
-  healthcheckPath: /api/health
+  healthcheckPath: /health
   host: "dev.<DOMAIN>"
   certificateArn: "<ACM_CERTIFICATE_ARN>"
   paths:
