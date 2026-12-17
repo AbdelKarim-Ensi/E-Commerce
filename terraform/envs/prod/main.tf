@@ -45,7 +45,7 @@ module "vpc" {
 #   name            = var.environment
 #   vpc_id          = module.vpc.vpc_id
 #   data_subnet_ids = module.vpc.data_subnet_ids
-#   services        = ["identity", "catalog", "order", "payment", "notification"]
+#   services        = ["identity", "catalog", "order", "notification"]
 # }
 #
 # module "observability" {

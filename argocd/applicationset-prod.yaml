@@ -11,7 +11,6 @@ spec:
           - service: identity
           - service: catalog
           - service: order
-          - service: payment
           - service: notification
           - service: storefront
   template:

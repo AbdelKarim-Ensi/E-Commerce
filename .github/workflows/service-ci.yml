@@ -30,7 +30,6 @@ jobs:
             identity: services/identity/**
             catalog: services/catalog/**
             order: services/order/**
-            payment: services/payment/**
             notification: services/notification/**
             storefront: services/storefront/**
 

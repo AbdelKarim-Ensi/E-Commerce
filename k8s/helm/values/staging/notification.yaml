@@ -7,7 +7,7 @@ service:
   port: 3000
 
 probes:
-  path: /api/health
+  path: /health
 
 hpa:
   enabled: true
@@ -19,9 +19,9 @@ pdb:
   minAvailable: 1
 
 ingress:
-  enabled: true
+  enabled: false
   groupOrder: 10
-  healthcheckPath: /api/health
+  healthcheckPath: /health
   host: "staging.<DOMAIN>"
   certificateArn: "<ACM_CERTIFICATE_ARN>"
   paths:

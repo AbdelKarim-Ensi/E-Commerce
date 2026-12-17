@@ -11,7 +11,7 @@ service:
   port: 3000
 
 probes:
-  path: /api/health         # endpoint à créer dans chaque service
+  path: /health
 
 resources:                  # à calibrer par test de charge
   requests:
@@ -45,7 +45,7 @@ ingress:
   groupOrder: 10
   host: ""                  # ex. dev.example.com
   certificateArn: ""
-  healthcheckPath: /api/health
+  healthcheckPath: /health
   paths: []
 
 serviceAccount:
