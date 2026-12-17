@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { PaymentModule } from './modules/payment/payment.module';
 import { OrdersModule } from './modules/orders/orders.module';
+import { CouponsModule } from './modules/coupons/coupons.module'; // AJOUT
 
 
 @Module({
@@ -19,6 +20,7 @@ import { OrdersModule } from './modules/orders/orders.module';
     NotificationsModule,
     PaymentModule,
     OrdersModule,
+    CouponsModule, // AJOUT
   ],
   controllers: [HealthController],
 })
