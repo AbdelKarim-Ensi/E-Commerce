@@ -15,6 +15,7 @@ import { FirebaseAdminModule } from './firebase/firebase-admin.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 
 import { RedisModule } from './redis/redis.module';
+import { NewsletterModule } from './modules/newsletter/newsletter.module'; // AJOUT
 import { AddressesModule } from './modules/addresses/Addresses.module'; // AJOUT
 
 @Module({
@@ -22,6 +23,7 @@ import { AddressesModule } from './modules/addresses/Addresses.module'; // AJOUT
     RedisModule,
     AuthModule,
     UsersModule,
+    NewsletterModule, // AJOUT
     AddressesModule, // AJOUT
     FirebaseAdminModule,
     NotificationsModule,
