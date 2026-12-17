@@ -15,12 +15,14 @@ import { FirebaseAdminModule } from './firebase/firebase-admin.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 
 import { RedisModule } from './redis/redis.module';
+import { AddressesModule } from './modules/addresses/Addresses.module'; // AJOUT
 
 @Module({
   imports: [
     RedisModule,
     AuthModule,
     UsersModule,
+    AddressesModule, // AJOUT
     FirebaseAdminModule,
     NotificationsModule,
     SentryModule.forRoot(),
