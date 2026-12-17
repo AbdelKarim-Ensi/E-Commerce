@@ -2,6 +2,19 @@
   "name": "techgear-database",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "migrate": "prisma migrate deploy" },
-  "dependencies": { "prisma": "6.19.3" }
+  "scripts": {
+    "migrate": "prisma migrate deploy",
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "prisma": "6.19.3"
+  },
+  "devDependencies": {
+    "@prisma/client": "^6.19.3",
+    "@types/bcrypt": "^6.0.0",
+    "@types/node": "^24.19.5",
+    "bcrypt": "^6.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
 }

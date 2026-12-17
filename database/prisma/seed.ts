@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 
 const IMG_BASE = '/assets/products';
 
-// Même coût que AuthService (backend/src/modules/auth/auth.service.ts)
+// Même coût que AuthService (services/identity/src/modules/auth/auth.service.ts)
 // — garder les deux synchronisés si l'un change un jour.
 const SALT_ROUNDS = 12;
 
@@ -15,7 +15,7 @@ async function seedAdmin() {
 
   if (!adminEmail || !adminPassword) {
     throw new Error(
-      'ADMIN_EMAIL et ADMIN_PASSWORD doivent être définis dans backend/.env avant de lancer le seed.',
+      'ADMIN_EMAIL et ADMIN_PASSWORD doivent être définis dans l’environnement avant de lancer le seed.',
     );
   }
 
