@@ -1,0 +1,7 @@
+{
+  "name": "techgear-database",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "migrate": "prisma migrate deploy" },
+  "dependencies": { "prisma": "6.19.3" }
+}
