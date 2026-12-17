@@ -4,7 +4,7 @@ image:
   tag: ""   # écrit par la CI
 
 service:
-  port: 3000
+  port: 3003
 
 probes:
   path: /health
