@@ -77,6 +77,9 @@ services:
     restart: unless-stopped
     env_file:
       - ./services/notification/.env.docker
+    environment:
+      # AJOUT : base des liens de désinscription (nginx expose /api/newsletter)
+      API_URL: https://localhost/api
     expose:
       - "3002"
     depends_on:
