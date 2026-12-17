@@ -27,7 +27,6 @@ ingress:
     - "/api/products"
     - "/api/categories"
     - "/api/reviews"
-    - "/api/uploads"
     - "/api/wishlist"
     - "/api/admin/reviews"
     - "/api/admin/products"
