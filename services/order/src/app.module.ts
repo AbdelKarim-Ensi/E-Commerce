@@ -8,6 +8,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
 import { PaymentModule } from './modules/payment/payment.module';
 import { OrdersModule } from './modules/orders/orders.module';
 import { CouponsModule } from './modules/coupons/coupons.module'; // AJOUT
+import { AdminModule } from './modules/admin/admin.module'; // AJOUT
 
 
 @Module({
@@ -21,6 +22,7 @@ import { CouponsModule } from './modules/coupons/coupons.module'; // AJOUT
     PaymentModule,
     OrdersModule,
     CouponsModule, // AJOUT
+    AdminModule, // AJOUT
   ],
   controllers: [HealthController],
 })
