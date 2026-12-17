@@ -9,3 +9,6 @@ services/*/.env.docker
 secrets/
 *.pem
 *.bak
+database/node_modules/
+
+.env.local
