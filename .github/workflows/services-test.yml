@@ -1,0 +1,39 @@
+# AJOUT : build et tests des services qui n'avaient pas de CI sur les PR
+name: Services Test
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'services/identity/**'
+      - 'services/catalog/**'
+      - 'services/notification/**'
+      - 'database/**'
+      - '.github/workflows/services-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [identity, catalog, notification]
+    defaults:
+      run:
+        working-directory: ./services/${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: services/${{ matrix.service }}/package-lock.json
+      - run: npm ci
+      - if: matrix.service != 'notification'
+        run: npx prisma generate
+      - if: matrix.service != 'notification'
+        run: npm test -- --passWithNoTests
+      - run: npm run build

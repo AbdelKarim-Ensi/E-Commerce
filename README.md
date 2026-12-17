@@ -193,4 +193,4 @@ Les tokens d'accès sont signés en RS256. `secrets/` n'est pas versionné : gé
     openssl rsa -in secrets/jwt-private.pem -pubout -out secrets/jwt-public.pem
     chmod 644 secrets/*.pem   # dev local uniquement
 
-Après toute régénération : `docker compose up -d --force-recreate backend identity catalog order && docker compose restart nginx`.
+Après toute régénération : `docker compose up -d --force-recreate identity catalog order && docker compose restart nginx`.

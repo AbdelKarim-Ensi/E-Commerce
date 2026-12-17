@@ -6,6 +6,7 @@ on:
     paths:
       - 'backend/**'
       - 'frontend/**'
+      - 'services/**' # AJOUT
   schedule:
     - cron: '0 6 * * 1' # chaque lundi à 6h UTC
   workflow_dispatch: {}
@@ -30,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - name: Audit frontend dependencies
-        working-directory: ./frontend
+        working-directory: ./services/storefront # AJOUT : ancien ./frontend
         run: npm audit --production --audit-level=high
 
   trivy-backend-image:
@@ -55,12 +56,37 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build frontend image
-        run: docker build -t ecommerce-frontend:scan ./frontend
+        run: docker build -t ecommerce-frontend:scan ./services/storefront # AJOUT : ancien ./frontend
 
       - name: Run Trivy scan (frontend)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: 'ecommerce-frontend:scan'
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+  # AJOUT : audit et scan Trivy des microservices
+  services-scan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [identity, catalog, order, notification]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit dependencies
+        working-directory: ./services/${{ matrix.service }}
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build image
+        run: docker build -t ${{ matrix.service }}:scan ./services/${{ matrix.service }}
+      - name: Run Trivy scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: '${{ matrix.service }}:scan'
           format: 'table'
           severity: 'CRITICAL,HIGH'
           exit-code: '1'

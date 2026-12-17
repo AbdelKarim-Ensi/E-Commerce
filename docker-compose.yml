@@ -31,28 +31,42 @@ services:
       timeout: 5s
       retries: 5
 
-  backend:
+  # AJOUT : migrations Prisma (service one-shot, s'arrête une fois la base à jour)
+  migrate:
     build:
-      context: ./backend
+      context: ./database
       dockerfile: Dockerfile
-    container_name: ecommerce_backend
-    volumes:
-      - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
-      - ./secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro,z
+    container_name: ecommerce_migrate
     environment:
-      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
-      JWT_PRIVATE_KEY_PATH: /run/secrets/jwt-private.pem
-    restart: unless-stopped
-    env_file:
-      - ./backend/.env.docker
-   
-    expose:
-      - "3000"
+      DATABASE_URL: postgresql://ecommerce_user:postgers@postgres:5432/ecommerce_db
+    restart: "no"
     depends_on:
       postgres:
         condition: service_healthy
-      redis:
-        condition: service_healthy
+
+  # AJOUT : monolithe débranché (conservé en commentaire ; backend/ reste pour Render)
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   container_name: ecommerce_backend
+  #   volumes:
+  #     - ./secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro,z
+  #     - ./secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro,z
+  #   environment:
+  #     JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
+  #     JWT_PRIVATE_KEY_PATH: /run/secrets/jwt-private.pem
+  #   restart: unless-stopped
+  #   env_file:
+  #     - ./backend/.env.docker
+  #
+  #   expose:
+  #     - "3000"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
 
   storefront:
     build:
@@ -67,7 +81,9 @@ services:
     expose:
       - "4000"
     depends_on:
-      - backend
+      # - backend
+      - identity # AJOUT
+      - catalog # AJOUT
 
   notification:
     build:
@@ -104,6 +120,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate: # AJOUT
+        condition: service_completed_successfully
 
   identity:
     build:
@@ -124,6 +142,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate: # AJOUT
+        condition: service_completed_successfully
 
   order:
     build:
@@ -142,6 +162,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrate: # AJOUT
+        condition: service_completed_successfully
 
   nginx:
     image: nginx:1.27-alpine
@@ -157,9 +179,11 @@ services:
       - ./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro,z
       - ./nginx/certs:/etc/nginx/certs:ro
     depends_on:
-      - backend
+      # - backend
       - storefront
       - catalog # AJOUT
+      - identity # AJOUT
+      - order # AJOUT
 
 volumes:
   postgres_data:
