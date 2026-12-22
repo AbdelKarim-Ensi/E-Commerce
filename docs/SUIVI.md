@@ -6,7 +6,8 @@
 - [ ] J3 identity
 - [ ] J4 payment, order
 - [ ] J5 storefront + tests e2e (storefront fait : déplacé, API relative, /health, non-root, testé avec compose ; reste : e2e)
-- [ ] J6 Retrait du monolithe, Dockerfile finaux, build multi-arch, nettoyage des secrets
+- [ ] J6 Retrait du monolithe, Dockerfile finaux, nettoyage des secrets
+- [x] J6 Build multi-arch des 5 services (CI, PR #27)
 - [ ] J7 Marge
 
 ## Semaine 2 : infra, déploiement, preuves
