@@ -1,5 +1,6 @@
 # Seules valeurs qui changent entre environnements.
-region                   = "eu-west-1" # décision à valider
+# region                   = "eu-west-1" # décision à valider
+region                   = "eu-north-1" # AJOUT : région du compte
 environment              = "staging"
 vpc_cidr                 = "10.20.0.0/16"
 single_nat_gateway       = true

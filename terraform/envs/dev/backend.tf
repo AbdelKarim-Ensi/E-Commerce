@@ -1,9 +1,11 @@
 terraform {
   backend "s3" {
-    bucket         = "REPLACE-with-bootstrap-output"
-    key            = "dev/terraform.tfstate"
-    region         = "REPLACE-region"
-    dynamodb_table = "techgear-tfstate-lock"
-    encrypt        = true
+    #     bucket         = "REPLACE-with-bootstrap-output"
+    bucket = "techgear-tfstate-abdelkarim-ensi-eu-north-1"
+    key    = "dev/terraform.tfstate"
+    #     region         = "REPLACE-region"
+    region       = "eu-north-1"
+    use_lockfile = true
+    encrypt      = true
   }
 }

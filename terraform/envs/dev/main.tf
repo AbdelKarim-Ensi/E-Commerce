@@ -59,3 +59,15 @@ module "vpc" {
 #   cluster_name    = module.eks.cluster_name
 #   gitops_repo_url = "https://github.com/AbdelKarim-Ensi/E-Commerce.git"
 # }
+
+# AJOUT : module EKS activé (le bloc commenté plus haut reste pour référence)
+module "eks" {
+  source             = "../../modules/eks"
+  cluster_name       = local.cluster_name
+  kubernetes_version = var.kubernetes_version
+  vpc_id             = module.vpc.vpc_id
+  private_subnet_ids = module.vpc.private_subnet_ids
+
+  # La NAT doit exister avant que les nœuds démarrent.
+  depends_on = [module.vpc]
+}

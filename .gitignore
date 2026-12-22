@@ -12,3 +12,10 @@ secrets/
 database/node_modules/
 
 .env.local
+
+# AJOUT : Terraform (ne jamais committer l'état ; .terraform.lock.hcl reste versionné)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log

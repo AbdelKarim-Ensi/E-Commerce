@@ -20,3 +20,6 @@
 | order | Order, OrderItem, Coupon |
 | payment | ProcessedWebhookEvent |
 | notification | NewsletterSubscriber |
+
+<!-- AJOUT -->
+**Décision 1 (2026-12-22) :** région `eu-north-1` (Stockholm). Amazon Managed Grafana n’y est pas disponible : workspace à prévoir en `eu-west-1`.

@@ -24,3 +24,9 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+# AJOUT : restreindre à ton IP (x.x.x.x/32) si possible
+variable "public_access_cidrs" {
+  type    = list(string)
+  default = ["0.0.0.0/0"]
+}

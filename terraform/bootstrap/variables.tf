@@ -13,3 +13,16 @@ variable "github_repos" {
   description = "Dépôts GitHub autorisés à assumer le rôle CI, au format org/repo."
   default     = ["AbdelKarim-Ensi/E-Commerce"]
 }
+
+# AJOUT : alerte de budget AWS (voir budget.tf)
+variable "budget_email" {
+  type        = string
+  description = "Email qui reçoit les alertes (via TF_VAR_budget_email, pas dans le dépôt public)."
+}
+
+# AJOUT : plafond mensuel
+variable "budget_limit_usd" {
+  type        = number
+  description = "Budget mensuel en USD."
+  default     = 30
+}

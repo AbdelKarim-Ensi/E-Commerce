@@ -16,7 +16,9 @@ data "aws_caller_identity" "current" {}
 
 # ---- État distant (cours 06_05) ----------------------------------------------
 resource "aws_s3_bucket" "tfstate" {
-  bucket = "${var.project}-tfstate-${data.aws_caller_identity.current.account_id}-${var.region}"
+  # AJOUT : nom fixe, identique aux backend.tf (ancienne valeur en commentaire)
+  # bucket = "${var.project}-tfstate-${data.aws_caller_identity.current.account_id}-${var.region}"
+  bucket = "techgear-tfstate-abdelkarim-ensi-eu-north-1"
 }
 
 resource "aws_s3_bucket_versioning" "tfstate" {
@@ -43,16 +45,6 @@ resource "aws_s3_bucket_public_access_block" "tfstate" {
   restrict_public_buckets = true
 }
 
-resource "aws_dynamodb_table" "lock" {
-  name         = "${var.project}-tfstate-lock"
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-
-  attribute {
-    name = "LockID"
-    type = "S"
-  }
-}
 
 # ---- OIDC GitHub Actions (cours 21_01 : aucune clé d'accès) -------------------
 resource "aws_iam_openid_connect_provider" "github" {
@@ -73,9 +65,9 @@ data "aws_iam_policy_document" "github_assume" {
       values   = ["sts.amazonaws.com"]
     }
     condition {
-      test     = "StringLike"
+      test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = [for r in var.github_repos : "repo:${r}:*"]
+      values   = [for r in var.github_repos : "repo:${r}:ref:refs/heads/main"]
     }
   }
 }
