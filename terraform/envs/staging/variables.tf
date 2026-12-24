@@ -43,3 +43,9 @@ variable "tags" {
   type    = map(string)
   default = {}
 }
+
+# AJOUT : laisser vide sans domaine Route53 (ExternalDNS désactivé)
+variable "domain_name" {
+  type    = string
+  default = ""
+}

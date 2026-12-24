@@ -65,6 +65,13 @@ jobs:
           tags: ${{ steps.ecr.outputs.registry }}/techgear/${{ matrix.service }}:${{ github.sha }}
 
       # TODO : scan Trivy de l'image avant la promotion
+      # AJOUT : bloque la promotion du tag si une faille critique corrigeable existe
+      - name: Scan Trivy
+        run: |
+          IMAGE="${{ steps.ecr.outputs.registry }}/techgear/${{ matrix.service }}:${{ github.sha }}"
+          docker pull "$IMAGE"
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock public.ecr.aws/aquasecurity/trivy:latest \
+            image --severity CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE"
 
   update-dev-tags:
     needs: [changes, build]

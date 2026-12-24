@@ -24,3 +24,18 @@ variable "enable_redis" {
   type    = bool
   default = true
 }
+
+# AJOUT
+variable "cluster_name" {
+  type = string
+}
+
+variable "client_security_group_id" {
+  type        = string
+  description = "Security group du cluster EKS, seul autorisé à joindre les bases."
+}
+
+variable "db_instance_class" {
+  type    = string
+  default = "db.t4g.micro"
+}

@@ -35,6 +35,11 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "techgear-service.fullname" . }}
+            # AJOUT : secrets synchronisés par le driver CSI
+            {{- if .Values.secrets.enabled }}
+            - secretRef:
+                name: {{ include "techgear-service.fullname" . }}-env
+            {{- end }}
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true

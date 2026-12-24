@@ -1,6 +1,6 @@
 # catalog / dev
 image:
-  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/catalog"
+  repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/catalog" # AJOUT : compte et région
   tag: ""   # écrit par la CI
 
 service:
@@ -21,8 +21,10 @@ ingress:
   enabled: true
   groupOrder: 10
   healthcheckPath: /health
-  host: "dev.<DOMAIN>"
-  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  # host: "dev.<DOMAIN>"
+  host: "" # AJOUT : pas de domaine pour l'instant
+  # certificateArn: "<ACM_CERTIFICATE_ARN>"
+  certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/api/products"
     - "/api/categories"
@@ -32,10 +34,21 @@ ingress:
     - "/api/admin/products"
 
 env:
+  # AJOUT
+  PORT: "3001"
+  JWT_PUBLIC_KEY_PATH: "/mnt/secrets/jwt_public.pem"
   NODE_ENV: "production"
   APP_ENV: "dev"
 
+# AJOUT (ancien bloc en commentaire)
+# secrets:
+#   enabled: true
+#   objects:
+#     - name: techgear/dev/catalog
 secrets:
   enabled: true
   objects:
     - name: techgear/dev/catalog
+      keys: [DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY, CORS_ORIGIN]
+    - name: techgear/dev/jwt-public
+      alias: jwt_public.pem

@@ -47,7 +47,9 @@ jobs:
       - uses: hashicorp/setup-terraform@v3
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          # AJOUT : rôle Terraform (remplace AWS_ROLE_ARN, limité à ECR)
+          # role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_TF_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
       - run: terraform init
       - run: terraform plan -input=false -out=tfplan

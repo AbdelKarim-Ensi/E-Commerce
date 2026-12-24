@@ -1,6 +1,6 @@
 # notification / prod
 image:
-  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/notification"
+  repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/notification" # AJOUT : compte et région
   tag: ""   # écrit par la CI
 
 service:
@@ -22,16 +22,26 @@ ingress:
   enabled: false
   groupOrder: 10
   healthcheckPath: /health
-  host: "<DOMAIN>"
-  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  # host: "<DOMAIN>"
+  host: "" # AJOUT : pas de domaine pour l'instant
+  # certificateArn: "<ACM_CERTIFICATE_ARN>"
+  certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/api/newsletter"
 
 env:
+  # AJOUT
+  PORT: "3002"
   NODE_ENV: "production"
   APP_ENV: "prod"
 
+# AJOUT (ancien bloc en commentaire)
+# secrets:
+#   enabled: true
+#   objects:
+#     - name: techgear/prod/notification
 secrets:
   enabled: true
   objects:
     - name: techgear/prod/notification
+      keys: [BREVO_API_KEY, BREVO_SENDER_NAME, SMTP_FROM, SUPABASE_URL, SUPABASE_SECRET_KEY, API_URL, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD]

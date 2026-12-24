@@ -11,3 +11,6 @@ enable_observability     = false
 tags = {
   Owner = "AbdelKarim-Ensi"
 }
+
+# AJOUT
+kubernetes_version = "1.36"

@@ -1,6 +1,6 @@
 # storefront / dev
 image:
-  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/storefront"
+  repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/storefront" # AJOUT : compte et région
   tag: ""   # écrit par la CI
 
 service:
@@ -21,17 +21,25 @@ ingress:
   enabled: true
   groupOrder: 100
   healthcheckPath: /health
-  host: "dev.<DOMAIN>"
-  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  # host: "dev.<DOMAIN>"
+  host: "" # AJOUT : pas de domaine pour l'instant
+  # certificateArn: "<ACM_CERTIFICATE_ARN>"
+  certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/"
 
 env:
+  # AJOUT
+  PORT: "4000"
   NODE_ENV: "production"
   APP_ENV: "dev"
-  API_URL_SSR: "https://dev.<DOMAIN>/api"
+  # API_URL_SSR: "https://dev.<DOMAIN>/api"
+  API_URL_SSR: "http://CHANGE_ME_ALB/api" # AJOUT : DNS de l'ALB après le 1er déploiement
 
+# AJOUT (ancien bloc en commentaire)
+# secrets:
+#   enabled: true
+#   objects:
+#     - name: techgear/dev/storefront
 secrets:
-  enabled: true
-  objects:
-    - name: techgear/dev/storefront
+  enabled: false

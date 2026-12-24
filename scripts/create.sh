@@ -23,3 +23,12 @@ echo "== STEP 4 : manifests Karpenter"
 echo "== STEP 5 : ArgoCD (projet + ApplicationSet)"
 kubectl apply -f "$ROOT/argocd/project.yaml"
 kubectl apply -f "$ROOT/argocd/applicationset-$ENV.yaml"
+
+# AJOUT
+echo "== STEP 6 : collecteur ADOT (si l'observabilité est activée)"
+AMP_REMOTE_WRITE_URL="$(terraform -chdir="$ROOT/terraform/envs/$ENV" output -raw amp_remote_write_url 2>/dev/null || true)"
+if [[ "$AMP_REMOTE_WRITE_URL" == https://* ]]; then
+  export AMP_REMOTE_WRITE_URL
+  export AWS_REGION="${AWS_REGION:-eu-north-1}"
+  envsubst '${AWS_REGION} ${AMP_REMOTE_WRITE_URL}' < "$ROOT/observability/adot/collector.yaml" | kubectl apply -f -
+fi

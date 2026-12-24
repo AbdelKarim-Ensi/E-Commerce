@@ -1,6 +1,6 @@
 # identity / staging
 image:
-  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/identity"
+  repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/identity" # AJOUT : compte et région
   tag: ""   # écrit par la CI
 
 service:
@@ -22,8 +22,10 @@ ingress:
   enabled: true
   groupOrder: 10
   healthcheckPath: /health
-  host: "staging.<DOMAIN>"
-  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  # host: "staging.<DOMAIN>"
+  host: "" # AJOUT : pas de domaine pour l'instant
+  # certificateArn: "<ACM_CERTIFICATE_ARN>"
+  certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/api/auth"
     - "/api/users"
@@ -31,10 +33,24 @@ ingress:
     - "/api/newsletter"
 
 env:
+  # AJOUT
+  PORT: "3002"
+  JWT_PRIVATE_KEY_PATH: "/mnt/secrets/jwt_private.pem"
+  JWT_PUBLIC_KEY_PATH: "/mnt/secrets/jwt_public.pem"
   NODE_ENV: "production"
   APP_ENV: "staging"
 
+# AJOUT (ancien bloc en commentaire)
+# secrets:
+#   enabled: true
+#   objects:
+#     - name: techgear/staging/identity
 secrets:
   enabled: true
   objects:
     - name: techgear/staging/identity
+      keys: [DATABASE_URL, JWT_REFRESH_SECRET, JWT_ACCESS_EXPIRES_IN, JWT_REFRESH_EXPIRES_IN, FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY, CORS_ORIGIN, FRONTEND_URL, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD]
+    - name: techgear/staging/jwt-private
+      alias: jwt_private.pem
+    - name: techgear/staging/jwt-public
+      alias: jwt_public.pem

@@ -1,6 +1,6 @@
 # order / staging
 image:
-  repository: "<ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/techgear/order"
+  repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/order" # AJOUT : compte et région
   tag: ""   # écrit par la CI
 
 service:
@@ -22,8 +22,10 @@ ingress:
   enabled: true
   groupOrder: 10
   healthcheckPath: /health
-  host: "staging.<DOMAIN>"
-  certificateArn: "<ACM_CERTIFICATE_ARN>"
+  # host: "staging.<DOMAIN>"
+  host: "" # AJOUT : pas de domaine pour l'instant
+  # certificateArn: "<ACM_CERTIFICATE_ARN>"
+  certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/api/orders"
     - "/api/coupons"
@@ -31,10 +33,21 @@ ingress:
     - "/api/admin/dashboard"
 
 env:
+  # AJOUT
+  PORT: "3003"
+  JWT_PUBLIC_KEY_PATH: "/mnt/secrets/jwt_public.pem"
   NODE_ENV: "production"
   APP_ENV: "staging"
 
+# AJOUT (ancien bloc en commentaire)
+# secrets:
+#   enabled: true
+#   objects:
+#     - name: techgear/staging/order
 secrets:
   enabled: true
   objects:
     - name: techgear/staging/order
+      keys: [DATABASE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, CORS_ORIGIN, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD]
+    - name: techgear/staging/jwt-public
+      alias: jwt_public.pem
