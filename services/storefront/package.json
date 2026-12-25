@@ -58,5 +58,8 @@
     "sharp": "^0.35.4",
     "typescript": "~5.9.2",
     "vitest": "^4.0.8"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.5"
   }
 }

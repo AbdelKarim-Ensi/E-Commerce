@@ -10,7 +10,8 @@
     "deepmerge-ts": "^8.0.0",
     "cross-spawn": "^7.1.0",
     "proxy-addr": "^2.0.8",
-    "websocket-driver": "^0.8.0"
+    "websocket-driver": "^0.8.0",
+    "effect": "^3.22.1"
   },
   "scripts": {
     "build": "nest build",
@@ -52,7 +53,7 @@
     "helmet": "^8.3.0",
     "ioredis": "^5.11.1",
     "joi": "^18.2.3",
-    "nodemailer": "^9.0.3",
+    "nodemailer": "^11.2.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pdfkit": "^0.19.1",
