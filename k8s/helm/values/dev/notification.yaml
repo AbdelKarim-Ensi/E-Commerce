@@ -1,22 +1,17 @@
 # notification / dev
 image:
   repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/notification" # AJOUT : compte et région
-  tag: ""   # écrit par la CI
-
+  tag: "b1359443ee2f6585722ccf3e3a9aa92fc1a36bbf" # écrit par la CI
 service:
   port: 3002
-
 probes:
   path: /health
-
 hpa:
   enabled: true
   minReplicas: 1
   maxReplicas: 3
-
 pdb:
   enabled: false
-
 ingress:
   enabled: false
   groupOrder: 10
@@ -27,13 +22,11 @@ ingress:
   certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/api/newsletter"
-
 env:
   # AJOUT
   PORT: "3002"
   NODE_ENV: "production"
   APP_ENV: "dev"
-
 # AJOUT (ancien bloc en commentaire)
 # secrets:
 #   enabled: true
