@@ -10,10 +10,10 @@ spec:
         kind: EC2NodeClass
         name: default-ec2nodeclass
       requirements:
-        # amd64 ET arm64 : possible car les images sont construites en multi-arch.
+        # amd64 seul : les images ne sont plus construites pour arm64.
         - key: kubernetes.io/arch
           operator: In
-          values: ["amd64", "arm64"]
+          values: ["amd64"]
         - key: kubernetes.io/os
           operator: In
           values: ["linux"]
