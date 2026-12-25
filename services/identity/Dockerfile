@@ -13,7 +13,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3002
 COPY package*.json ./
 COPY prisma ./prisma/
-RUN npm ci --omit=dev && npx prisma generate && npm cache clean --force
+RUN npm ci --omit=dev && npx prisma generate && npm cache clean --force && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=builder /app/dist ./dist
 USER node
 EXPOSE 3002
