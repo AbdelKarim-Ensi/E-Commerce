@@ -17,7 +17,7 @@ variable "private_subnet_ids" {
 
 variable "system_node_instance_types" {
   type    = list(string)
-  default = ["t3.medium"]
+  default = ["m7i-flex.large"]
 }
 
 variable "tags" {

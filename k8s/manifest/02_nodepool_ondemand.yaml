@@ -22,10 +22,10 @@ spec:
           values: ["on-demand"]
         - key: karpenter.k8s.aws/instance-family
           operator: In
-          values: ["t3", "t3a", "t4g"]
+          values: ["m7i-flex", "c7i-flex"]
         - key: karpenter.k8s.aws/instance-size
           operator: In
-          values: ["small", "medium", "large"]
+          values: ["large"]
         - key: topology.kubernetes.io/zone
           operator: In
           values: ${AZS}
