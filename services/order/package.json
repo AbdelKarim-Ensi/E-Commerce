@@ -7,7 +7,10 @@
   "license": "UNLICENSED",
   "overrides": {
     "uuid": "^11.1.1",
-    "deepmerge-ts": "^8.0.0"
+    "deepmerge-ts": "^8.0.0",
+    "cross-spawn": "^7.1.0",
+    "proxy-addr": "^2.0.8",
+    "websocket-driver": "^0.8.0"
   },
   "scripts": {
     "build": "nest build",
