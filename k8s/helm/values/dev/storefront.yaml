@@ -1,22 +1,17 @@
 # storefront / dev
 image:
   repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/storefront" # AJOUT : compte et région
-  tag: ""   # écrit par la CI
-
+  tag: "eb7761bf516dc60f96f6b6a40a44055064052380" # écrit par la CI
 service:
   port: 4000
-
 probes:
   path: /health
-
 hpa:
   enabled: true
   minReplicas: 1
   maxReplicas: 3
-
 pdb:
   enabled: false
-
 ingress:
   enabled: true
   groupOrder: 100
@@ -27,7 +22,6 @@ ingress:
   certificateArn: "" # AJOUT : pas de domaine pour l'instant
   paths:
     - "/"
-
 env:
   # AJOUT
   PORT: "4000"
@@ -35,7 +29,6 @@ env:
   APP_ENV: "dev"
   # API_URL_SSR: "https://dev.<DOMAIN>/api"
   API_URL_SSR: "http://CHANGE_ME_ALB/api" # AJOUT : DNS de l'ALB après le 1er déploiement
-
 # AJOUT (ancien bloc en commentaire)
 # secrets:
 #   enabled: true
