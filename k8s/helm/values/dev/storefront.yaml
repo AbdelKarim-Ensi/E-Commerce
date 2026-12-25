@@ -1,7 +1,7 @@
 # storefront / dev
 image:
   repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/storefront" # AJOUT : compte et région
-  tag: "eb7761bf516dc60f96f6b6a40a44055064052380" # écrit par la CI
+  tag: "0d0505a8e611dc911db2b6db0eff2b950a00b588" # écrit par la CI
 service:
   port: 4000
 probes:

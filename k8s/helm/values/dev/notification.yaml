@@ -1,7 +1,7 @@
 # notification / dev
 image:
   repository: "466671146412.dkr.ecr.eu-north-1.amazonaws.com/techgear/notification" # AJOUT : compte et région
-  tag: "b1359443ee2f6585722ccf3e3a9aa92fc1a36bbf" # écrit par la CI
+  tag: "0d0505a8e611dc911db2b6db0eff2b950a00b588" # écrit par la CI
 service:
   port: 3002
 probes:
