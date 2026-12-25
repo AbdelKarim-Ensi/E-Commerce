@@ -10,10 +10,9 @@ variable "project" {
 
 variable "github_repos" {
   type        = list(string)
-  description = "Dépôts GitHub autorisés à assumer le rôle CI, au format org/repo."
-  default     = ["AbdelKarim-Ensi/E-Commerce"]
+  description = "Dépôts GitHub autorisés, au format org@org_id/repo@repo_id."
+  default     = ["AbdelKarim-Ensi@258670572/E-Commerce@1340681027"]
 }
-
 # AJOUT : alerte de budget AWS (voir budget.tf)
 variable "budget_email" {
   type        = string

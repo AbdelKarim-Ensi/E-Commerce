@@ -1,5 +1,5 @@
 # storefront : Angular 21 SSR servi par Express (port 4000)
-FROM node:22-alpine AS builder
+FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
 
 WORKDIR /app
 
