@@ -47,7 +47,7 @@ export class AuthController {
       httpOnly: true,
 
       secure: this.config.get<string>('COOKIE_SECURE') !== 'false',
-      sameSite: 'none' as const,
+      sameSite: this.config.get<string>('COOKIE_SECURE') !== 'false' ? ('none' as const) : ('lax' as const),
       path: '/',
     };
     res.cookie(ACCESS_COOKIE, accessToken, {
