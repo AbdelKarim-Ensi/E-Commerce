@@ -24,6 +24,8 @@ locals {
   seed = {
     identity = merge(local.redis, {
       DATABASE_URL           = local.db_url
+      SUPABASE_URL        = "CHANGE_ME"
+      SUPABASE_SECRET_KEY = "CHANGE_ME"
       JWT_REFRESH_SECRET     = random_password.jwt_refresh.result
       JWT_ACCESS_EXPIRES_IN  = "15m"
       JWT_REFRESH_EXPIRES_IN = "7d"
