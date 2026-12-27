@@ -35,6 +35,56 @@ As a customer you can browse and search the catalogue, read reviews, keep a wish
 
 **Stack:** NestJS, Prisma, PostgreSQL, Redis, Angular, Tailwind CSS, Terraform, EKS, Karpenter, ECR, Secrets Manager, Docker, Helm, Argo CD, Trivy. External services: Stripe, Firebase, Supabase Storage, Brevo, Sentry.
 
+## How to run the application
+
+### On your machine
+
+You need Docker with Compose, and OpenSSL.
+
+```bash
+git clone https://github.com/AbdelKarim-Ensi/E-Commerce.git
+cd E-Commerce
+
+# JWT keys (not versioned)
+mkdir -p secrets
+openssl genrsa -out secrets/jwt-private.pem 2048
+openssl rsa -in secrets/jwt-private.pem -pubout -out secrets/jwt-public.pem
+chmod 644 secrets/*.pem   # local development only
+```
+
+Create a `.env.docker` file in `services/identity`, `services/catalog`, `services/order` and `services/notification`, using `services/notification/.env.example` and `backend/.env.example` as references. Then start everything:
+
+```bash
+docker compose up --build
+```
+
+Open `https://localhost` and accept the self-signed certificate. Stop with `docker compose down`.
+
+### On AWS
+
+> **This costs real money** until `destroy.sh` has finished. The setup serves plain HTTP, so never use real passwords or payment data.
+
+The one-time bootstrap (`terraform/bootstrap`) and the GitHub variables `AWS_ROLE_ARN` and `AWS_REGION` must be in place first.
+
+```bash
+scripts/create.sh dev                       # infrastructure and Argo CD
+scripts/push-secrets.sh dev                 # application secrets
+scripts/migrate.sh dev                      # database tables
+kubectl get ingress -A                      # copy the load balancer DNS name
+ALB_URL=http://<alb-dns> scripts/push-secrets.sh dev
+for s in identity catalog order notification; do
+  kubectl -n $s delete secret $s-env --ignore-not-found
+  kubectl -n $s delete pods --all
+done
+scripts/seed.sh                             # demo products and admin account
+```
+
+Open `http://<alb-dns>`. When you are done:
+
+```bash
+scripts/destroy.sh dev
+```
+
 ## License
 
 The code is released under the [MIT License](LICENSE). Third-party libraries, services, names and logos remain under their own licenses and terms. Parts of the infrastructure were adapted from DevOps course material.
