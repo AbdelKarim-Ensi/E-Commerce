@@ -1,196 +1,132 @@
-# TechGear — Full-Stack E-Commerce Platform
+# TechGear: cloud-native e-commerce on AWS
 
-TechGear is a full-stack e-commerce platform for tech products (smartphones, laptops, audio gear, wearables), built as a portfolio project to demonstrate real-world engineering and cloud deployment experience. It covers the full lifecycle of an online store: product catalog, cart, checkout with Stripe, order management, authentication, an admin back-office with analytics, and production-grade monitoring.
+[![Services CI/CD](https://github.com/AbdelKarim-Ensi/E-Commerce/actions/workflows/service-ci.yml/badge.svg)](https://github.com/AbdelKarim-Ensi/E-Commerce/actions/workflows/service-ci.yml)
+[![Security Scan](https://github.com/AbdelKarim-Ensi/E-Commerce/actions/workflows/security-scan.yml/badge.svg)](https://github.com/AbdelKarim-Ensi/E-Commerce/actions/workflows/security-scan.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-🔗 **Live demo:** [techgear-frontend.vercel.app](https://techgear-frontend.vercel.app)
-🔗 **Backend API:** [techgear-backend-ekrc.onrender.com](https://techgear-backend-ekrc.onrender.com)
+Hi! TechGear is my online store for tech gear.
 
----
+It started as a single NestJS app. I wanted to learn what it takes to run something like this in the cloud, so I split it into services and moved it to Amazon EKS, with Terraform for the infrastructure, GitHub Actions to build it and Argo CD to deploy it.
 
-## ✨ Features
+**Status:** version 1 is complete. It did not work on the first try, and [what broke](#things-that-broke) is probably the most useful part of this page.
 
-### Storefront
-- Product catalog with categories, search, and filtering
-- Product detail pages with reviews and ratings
-- Shopping cart and wishlist
-- Secure checkout with Stripe payments
-- User authentication (email/password + Google Sign-In via Firebase)
-- Order history and tracking
-- Newsletter subscription
+![TechGear AWS architecture](docs/images/architecture.svg)
 
-### Admin Back-Office
-- Dashboard with revenue, orders, and product analytics (interactive charts)
-- Product and category management
-- Order management with status tracking
-- Review moderation
-- User management
-- Newsletter subscriber management
+## Links
 
-### Engineering
-- Server-side rendering (SSR) for SEO and performance
-- Cookie-based authentication with refresh token rotation and reuse detection
-- Background job processing (email sending, etc.) via BullMQ
-- Rate limiting and anti-enumeration protections on sensitive auth endpoints
-- Error tracking and monitoring in production (Sentry)
-- Automated security scanning in CI/CD (Trivy, npm audit)
-- Fully containerized local development environment (Docker Compose + Nginx)
+- [Source code](https://github.com/AbdelKarim-Ensi/E-Commerce) and [pipelines](https://github.com/AbdelKarim-Ensi/E-Commerce/actions)
+- Live demo of the earlier monolith: [front end](https://techgear-frontend.vercel.app) (Vercel) and [API](https://techgear-backend-ekrc.onrender.com) (Render)
 
----
+The AWS environment has no permanent link: a cluster costs money every hour, so I create it when I need it and destroy it afterwards.
 
-## 🛠️ Tech Stack
+## Features
 
-### Backend
-| Technology | Purpose |
+As a customer you can browse and search the catalogue, read reviews, keep a wishlist, fill a cart, pay with Stripe and follow your orders. You can sign in with email or with Google. As an admin you manage products, categories, orders, users and reviews from a back-office with a dashboard.
+
+## Services
+
+| Service | What it does |
 |---|---|
-| **NestJS** | Backend framework (REST API) |
-| **Prisma** | ORM for PostgreSQL |
-| **PostgreSQL 16** | Primary database |
-| **Redis 7 / BullMQ** | Caching and background job queues |
-| **Stripe** | Payment processing |
-| **Firebase Admin SDK** | Google Sign-In verification |
-| **Supabase Storage** | Product image storage |
-| **Brevo (HTTP API)** | Transactional email delivery |
-| **Sentry** (`@sentry/nestjs`) | Error tracking |
-| **Jest + Supertest** | Unit and E2E testing |
+| `storefront` | Angular 21 with server-side rendering |
+| `identity` | Authentication, users, addresses |
+| `catalog` | Products, categories, reviews, wishlist |
+| `order` | Orders, coupons, payments, admin dashboard |
+| `notification` | Sends emails from a BullMQ queue |
 
-### Frontend
-| Technology | Purpose |
-|---|---|
-| **Angular 21 (SSR)** | Frontend framework with server-side rendering |
-| **Tailwind CSS v4** | Styling |
-| **Lucide Angular** | Icon library |
-| **Chart.js** | Admin dashboard analytics charts |
-| **Sentry** (`@sentry/angular`) | Frontend error tracking |
-| **Vitest** | Unit testing |
+**Stack:** NestJS, Prisma, PostgreSQL, Redis, Angular, Tailwind CSS, Terraform, EKS, Karpenter, ECR, Secrets Manager, Docker, Helm, Argo CD, Trivy. External services: Stripe, Firebase, Supabase Storage, Brevo, Sentry.
 
-### Infrastructure & DevOps
-| Technology | Purpose |
-|---|---|
-| **Docker Compose** | Local multi-container development |
-| **Nginx** | Reverse proxy (local HTTPS) |
-| **Render** | Backend, PostgreSQL, and Redis hosting |
-| **Vercel** | Frontend hosting |
-| **GitHub Actions** | CI/CD (backend, frontend, security scanning) |
-| **Trivy** | Container vulnerability scanning |
+## CI/CD
 
----
+1. A push to `main` builds only the services that changed.
+2. GitHub logs in to AWS with OIDC, so no AWS key is stored.
+3. The image goes to ECR and is scanned with Trivy. A fixable critical vulnerability stops the release.
+4. The new tag is committed to the `dev` Helm values, and Argo CD deploys it.
 
-## 🏗️ Architecture
-
-This project is a **monorepo** containing both the backend and frontend applications:
+## Repository layout
 
 ```
-E-Commerce/
-├── backend/          # NestJS API (Prisma, PostgreSQL, Redis, Stripe, Firebase)
-├── frontend/         # Angular 21 SSR application (Tailwind CSS v4)
-├── .github/
-│   └── workflows/    # CI/CD pipelines (backend-ci.yml, frontend-ci.yml, security-scan.yml)
-└── docker-compose.yml
+services/       the five services
+database/       Prisma schema, migrations, seed
+terraform/      bootstrap, modules, environments
+k8s/            Helm chart, values, Karpenter manifests
+argocd/         project and ApplicationSets
+scripts/        create, migrate, seed, destroy
+observability/  OpenTelemetry collector configuration
+backend/        earlier monolith, still used by the Render demo
 ```
 
-Locally, all traffic is routed through **Nginx** as a reverse proxy over HTTPS (`https://localhost`), with the backend and frontend containers exposed only internally (`expose`, not `ports`) — mirroring a production-like setup.
+## Run locally
 
-In production, the backend is deployed on **Render** (API + managed PostgreSQL + Redis) and the frontend is deployed on **Vercel**, communicating over HTTPS with cross-domain cookie-based authentication (`SameSite=None`).
-
----
-
-## 🚀 Getting Started (Local Development)
-
-### Prerequisites
-- Docker & Docker Compose
-- Node.js (for running scripts outside containers, if needed)
-
-### Setup
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/AbdelKarim-Ensi/E-Commerce.git
-   cd E-Commerce
-   ```
-
-2. Create your environment file:
-   ```bash
-   cp backend/.env.example backend/.env.docker
-   ```
-   Fill in the required values (database credentials, Stripe keys, Firebase service account, Supabase credentials, Brevo API key, Sentry DSN, etc.).
-
-3. Start all services:
-   ```bash
-   docker compose up --build
-   ```
-
-4. The application will be available at:
-   - **Storefront:** `https://localhost`
-   - **Admin dashboard:** `https://localhost/admin`
-   - **API:** `https://localhost/api`
-
-> **Note (Windows):** If you hit an `EPERM` error running `npx prisma generate`, stop all running Node processes first:
-> ```powershell
-> Get-Process node | Stop-Process -Force
-> ```
-
----
-
-## 🔐 Environment Variables
-
-Key environment variables (see `backend/.env.example` for the full list):
-
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string |
-| `REDIS_URL` | Redis connection string |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Stripe payment processing |
-| `FIREBASE_*` | Firebase Admin SDK credentials (Google Sign-In) |
-| `SUPABASE_*` | Supabase Storage credentials |
-| `BREVO_API_KEY` | Transactional email delivery |
-| `SENTRY_DSN` | Error tracking |
-| `JWT_PRIVATE_KEY_PATH` / `JWT_PUBLIC_KEY_PATH` / `JWT_REFRESH_SECRET` | Auth token signing |
-
-Environment variables are managed via platform dashboards in production (Render, Vercel) and are never committed to source control.
-
----
-
-## 🧪 Testing
+You need Docker with Compose, and OpenSSL.
 
 ```bash
-# Backend unit + E2E tests
-cd backend
-npm run test
-npm run test:e2e
+git clone https://github.com/AbdelKarim-Ensi/E-Commerce.git
+cd E-Commerce
 
-# Frontend unit tests
-cd frontend
-npm run test
+mkdir -p secrets   # JWT keys, not versioned
+openssl genrsa -out secrets/jwt-private.pem 2048
+openssl rsa -in secrets/jwt-private.pem -pubout -out secrets/jwt-public.pem
+chmod 644 secrets/*.pem   # local development only
 ```
 
----
+Create `services/{identity,catalog,order,notification}/.env.docker`, using `services/notification/.env.example` and `backend/.env.example` as references. Then run `docker compose up --build` and open `https://localhost`.
 
-## 📦 CI/CD
+## Deploy to AWS
 
-GitHub Actions pipelines run on every push/PR:
-- `backend-ci.yml` — lint, build, and test the NestJS API
-- `frontend-ci.yml` — lint, build, and test the Angular application
-- `security-scan.yml` — Trivy container vulnerability scanning and `npm audit`
+> **This costs real money** from `create.sh` until `destroy.sh` has finished.
 
----
+You need `terraform`, `aws`, `kubectl`, `docker`, `jq`, `envsubst` and `python3`. The account ID, repository name and state bucket in this repository are mine: change them in a fork.
 
-## 📄 License
+Once per account:
 
-This project was built for educational and portfolio purposes.
+```bash
+export TF_VAR_budget_email='you@example.com'
+terraform -chdir=terraform/bootstrap init
+terraform -chdir=terraform/bootstrap apply
+```
 
----
+Then set the GitHub variables `AWS_ROLE_ARN`, `AWS_TF_ROLE_ARN` and `AWS_REGION`.
 
-## 👤 Author
+Each session:
 
-**Abdel Karim** — Student Developer at ENSI
-🔗 [GitHub](https://github.com/AbdelKarim-Ensi)
-## Clés JWT (dev local)
+```bash
+scripts/create.sh dev
+# if ECR is empty, run Services CI/CD after a change in each service folder
+scripts/push-secrets.sh dev
+scripts/migrate.sh dev
+kubectl get ingress -A                      # note the load balancer DNS name
+ALB_URL=http://<alb-dns> scripts/push-secrets.sh dev
+for s in identity catalog order notification; do
+  kubectl -n $s delete secret $s-env --ignore-not-found
+  kubectl -n $s delete pods --all
+done
+scripts/seed.sh                             # replaces the catalogue with demo data
+scripts/destroy.sh dev                      # when you are done
+```
 
-Les tokens d'accès sont signés en RS256. `secrets/` n'est pas versionné : génère les clés avant le premier `docker compose up`.
+## Things that broke
 
-    mkdir -p secrets
-    openssl genrsa -out secrets/jwt-private.pem 2048
-    openssl rsa -in secrets/jwt-private.pem -pubout -out secrets/jwt-public.pem
-    chmod 644 secrets/*.pem   # dev local uniquement
+- **GitHub could not log in to AWS.** Newer repositories put owner and repository IDs in the OIDC subject. The trust policy had to match.
+- **Trivy could not pull my image.** The CI role was missing `ecr:GetDownloadUrlForLayer`.
+- **A build ran for over 13 minutes.** `arm64` was emulated. I moved to `amd64` only, in CI and in Karpenter.
+- **A vulnerability I didn't install.** It came from the `npm` inside the base image, so I removed `npm` from the final images.
+- **`identity` kept crashing.** Two Supabase variables were missing, and the old Kubernetes Secret kept the old keys.
+- **Login worked, then forgot me.** Browsers reject `SameSite=None` cookies without `Secure`. Over HTTP I use `Lax`.
 
-Après toute régénération : `docker compose up -d --force-recreate identity catalog order && docker compose restart nginx`.
+## Roadmap
+
+Not built yet:
+
+- HTTPS with a domain and certificate. Until then, never use real passwords or payment data.
+- One database per service and SQS for order events.
+- Observability: the Terraform and collector code exist but have not run on a cluster.
+- Unit tests for `identity` and `order`.
+- Redis with `noeviction`, and a narrower IAM role for Terraform.
+
+## License
+
+The code is released under the [MIT License](LICENSE). Third-party libraries, services, names and logos remain under their own licenses and terms. Parts of the infrastructure were adapted from DevOps course material.
+
+## Author
+
+**Abdel Karim Doudey**, student at ENSI · [GitHub](https://github.com/AbdelKarim-Ensi)

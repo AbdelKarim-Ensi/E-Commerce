@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1200" height="900" fill="#ffffff"/>
+<text x="600" y="38" font-size="24" fill="#0f172a" font-weight="bold" text-anchor="middle">TechGear: AWS architecture</text>
+<text x="120" y="80" font-size="13" fill="#64748b" font-weight="bold" text-anchor="middle">DELIVERY</text>
+<rect x="40" y="95" width="160" height="60" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="120.0" y="121.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">GitHub</text>
+<text x="120.0" y="142.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">push to main</text>
+<rect x="280" y="95" width="180" height="60" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="370.0" y="121.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">GitHub Actions</text>
+<text x="370.0" y="142.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">build + Trivy scan</text>
+<rect x="560" y="95" width="170" height="60" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="645.0" y="121.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">Amazon ECR</text>
+<text x="645.0" y="142.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">images</text>
+<rect x="850" y="95" width="200" height="60" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="950.0" y="121.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">Helm values in Git</text>
+<text x="950.0" y="142.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">new image tag</text>
+<path d="M200 125H278" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M460 125H558" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="490.6" y="107" width="36.8" height="18" fill="#ffffff"/>
+<text x="509" y="120" font-size="13" fill="#334155" font-weight="normal" text-anchor="middle">OIDC</text>
+<path d="M370 95V68H950V93" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="620.0" y="60" width="80.0" height="18" fill="#ffffff"/>
+<text x="660" y="73" font-size="13" fill="#334155" font-weight="normal" text-anchor="middle">commit tag</text>
+<rect x="520" y="200" width="160" height="45" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<text x="600.0" y="227.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">User</text>
+<rect x="470" y="285" width="260" height="55" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="600.0" y="308.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">Application Load Balancer</text>
+<text x="600.0" y="329.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">HTTP</text>
+<path d="M600 245V283" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="380" width="1120" height="250" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<text x="150" y="407" font-size="15" fill="#92400e" font-weight="bold" text-anchor="middle">Amazon EKS + Karpenter</text>
+<rect x="70" y="450" width="170" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="155.0" y="478.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">storefront</text>
+<text x="155.0" y="499.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">Angular SSR</text>
+<path d="M600 340V362H155V448" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="285" y="450" width="170" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="370.0" y="478.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">catalog</text>
+<text x="370.0" y="499.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">products, reviews</text>
+<path d="M600 340V362H370V448" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="500" y="450" width="170" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="585.0" y="478.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">identity</text>
+<text x="585.0" y="499.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">auth, users</text>
+<path d="M600 340V362H585V448" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="715" y="450" width="170" height="65" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="800.0" y="478.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">order</text>
+<text x="800.0" y="499.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">orders, payments</text>
+<path d="M600 340V362H800V448" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="930" y="545" width="180" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<text x="1020.0" y="571.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">notification</text>
+<text x="1020.0" y="592.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">email worker</text>
+<rect x="930" y="450" width="180" height="65" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="1020.0" y="478.5" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">Argo CD</text>
+<text x="1020.0" y="499.5" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">GitOps sync</text>
+<path d="M1015 155V448" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="946.2" y="287" width="137.6" height="18" fill="#ffffff"/>
+<text x="1015" y="300" font-size="13" fill="#334155" font-weight="normal" text-anchor="middle">watched by Argo CD</text>
+<path d="M645 155V180H20V410H38" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="290.0" y="172" width="80.0" height="18" fill="#ffffff"/>
+<text x="330" y="185" font-size="13" fill="#334155" font-weight="normal" text-anchor="middle">pull image</text>
+<rect x="300" y="720" width="250" height="70" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="425.0" y="751.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">RDS PostgreSQL</text>
+<text x="425.0" y="772.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">one shared database</text>
+<rect x="760" y="720" width="250" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="885.0" y="751.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">ElastiCache Redis</text>
+<text x="885.0" y="772.0" font-size="13" fill="#475569" font-weight="normal" text-anchor="middle">BullMQ queues</text>
+<path d="M370 515V718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M535 515V718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M750 515V660H480V718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M630 515V690H800V718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M860 515V718" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M970 720V607" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="930.0" y="655" width="80.0" height="18" fill="#ffffff"/>
+<text x="970" y="668" font-size="13" fill="#334155" font-weight="normal" text-anchor="middle">email jobs</text>
+<rect x="260" y="825" width="690" height="50" rx="10" fill="#fff1f2" stroke="#be123c" stroke-width="2"/>
+<text x="605.0" y="855.0" font-size="16" fill="#0f172a" font-weight="bold" text-anchor="middle">Secrets Manager: application secrets, mounted into the pods</text>
+</svg>
