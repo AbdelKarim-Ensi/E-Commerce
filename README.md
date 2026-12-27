@@ -113,16 +113,6 @@ scripts/destroy.sh dev                      # when you are done
 - **`identity` kept crashing.** Two Supabase variables were missing, and the old Kubernetes Secret kept the old keys.
 - **Login worked, then forgot me.** Browsers reject `SameSite=None` cookies without `Secure`. Over HTTP I use `Lax`.
 
-## Roadmap
-
-Not built yet:
-
-- HTTPS with a domain and certificate. Until then, never use real passwords or payment data.
-- One database per service and SQS for order events.
-- Observability: the Terraform and collector code exist but have not run on a cluster.
-- Unit tests for `identity` and `order`.
-- Redis with `noeviction`, and a narrower IAM role for Terraform.
-
 ## License
 
 The code is released under the [MIT License](LICENSE). Third-party libraries, services, names and logos remain under their own licenses and terms. Parts of the infrastructure were adapted from DevOps course material.
